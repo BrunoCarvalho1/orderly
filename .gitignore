@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-server/
+playwright-report/
+test-results/
+artifacts/
+.local/
+.npm-cache/
+.env
+.env.*
+!.env.example
+*.log

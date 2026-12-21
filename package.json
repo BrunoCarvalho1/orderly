@@ -1,0 +1,49 @@
+{
+  "name": "orderly-pedidos",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"tsx watch server/main.ts\" \"vite --host 127.0.0.1\"",
+    "build": "vue-tsc --noEmit -p tsconfig.json && vite build && tsc -p tsconfig.server.json",
+    "start": "node dist-server/server/main.js",
+    "test": "node --import ./scripts/register-types.mjs --test tests/*.test.ts",
+    "preview:offline": "node --import ./scripts/register-types.mjs scripts/preview-offline.mjs",
+    "test:e2e": "npm run build && playwright test",
+    "preview": "vite preview --host 127.0.0.1",
+    "ui:add": "shadcn-vue add",
+    "preview:app": "npm run build && npm run preview:offline"
+  },
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "@tanstack/vue-query": "^5.66.0",
+    "@vueuse/core": "^15.1.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-vue-next": "^0.468.0",
+    "reflect-metadata": "^0.2.2",
+    "reka-ui": "^2.12.0",
+    "rxjs": "^7.8.1",
+    "tailwind-merge": "^3.0.0",
+    "tw-animate-css": "^1.5.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "^24.0.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "concurrently": "^9.2.0",
+    "shadcn-vue": "^2.9.0",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0",
+    "vue-tsc": "^3.0.0"
+  }
+}
