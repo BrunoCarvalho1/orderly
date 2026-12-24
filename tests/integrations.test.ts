@@ -13,7 +13,7 @@ function setup(fetcher: typeof fetch = async () => new Response('{"count":0}', {
   const directory = mkdtempSync(join(tmpdir(), 'orderly-integrations-')), file = join(directory, 'integrations.json')
   return { service: new IntegrationService(file, fetcher), file, directory, cleanup: () => { const absolute = resolve(directory), parent = resolve(tmpdir()); if (!absolute.startsWith(`${parent}\\`) && !absolute.startsWith(`${parent}/`)) throw new Error('Diretório temporário inesperado.'); rmSync(directory, { recursive: true, force: true }) } }
 }
-test('catálogo começa sem contas ou status fictícios de conexão', () => { const {service,cleanup}=setup();try{const data=service.overview();assert.equal(data.providers.length,6);assert.equal(data.accounts.length,0)}finally{cleanup()} })
+test('catálogo começa sem contas ou status fictícios de conexão', () => { const {service,cleanup}=setup();try{const data=service.overview();assert.equal(data.providers.length,7);assert.equal(data.accounts.length,0)}finally{cleanup()} })
 test('configuração é persistida com chave criptografada e resposta sem segredo', () => {
   const {service,file,directory,cleanup}=setup()
   try{const account=service.save(input());assert.equal(account.status,'pending_validation');assert.equal(account.collectionEnabled,false);assert.equal(account.lastSyncAt,null);assert.deepEqual(account.configuredSecrets,['apiKey']);assert.ok(!JSON.stringify(account).includes(fakeKey));assert.ok(!readFileSync(file,'utf8').includes(fakeKey));assert.equal(readFileSync(join(directory,'integrations.key')).length,32);const restarted=new IntegrationService(file);assert.equal(restarted.overview().accounts[0]!.id,account.id)}finally{cleanup()}
@@ -62,4 +62,21 @@ test('teste em andamento não sobrescreve pausa ou configuração posterior', as
   let finish!: (r:Response)=>void
   const {service,cleanup}=setup(async()=>new Promise(resolve=>finish=resolve))
   try{const a=service.save(input());const first=service.test(a.id),second=service.test(a.id);assert.equal(first,second);service.pause(a.id,true);finish(new Response('0'));await assert.rejects(first,(e:unknown)=>e instanceof ServiceError&&e.statusCode===409);assert.equal(service.overview().accounts[0]!.status,'paused')}finally{cleanup()}
+})
+
+
+test('JVZoo persiste a conta pendente, evita duplicação e não consulta outro provedor', () => {
+  let calls = 0
+  const { service, file, cleanup } = setup(async () => { calls++; throw new Error('Não deve consultar a rede') })
+  try {
+    const values = { ...input('jvzoo'), settings: { accountReference: 'vendor-123' } }
+    const account = service.save(values)
+    assert.equal(account.providerId, 'jvzoo')
+    assert.equal(account.status, 'pending_validation')
+    assert.equal(account.collectionEnabled, false)
+    assert.throws(() => service.test(account.id), (e: unknown) => e instanceof ServiceError && e.statusCode === 422)
+    assert.equal(calls, 0)
+    assert.throws(() => service.save({ ...values, name: 'Outra conta' }), (e: unknown) => e instanceof ServiceError && e.statusCode === 409)
+    assert.equal(new IntegrationService(file).overview().accounts[0]!.providerId, 'jvzoo')
+  } finally { cleanup() }
 })

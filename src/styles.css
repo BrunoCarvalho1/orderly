@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
   --color-background: var(--background);
@@ -599,3 +600,9 @@ dialog.integration-wizard:not([open]) { display: none; }
 @media(max-width:1020px) { .integration-accounts { grid-template-columns: 1fr; } .connection-card-footer { flex-wrap: wrap; gap: 12px; } }
 @media(max-width:760px) { .integration-toolbar { align-items: flex-start; flex-wrap: wrap; } .integration-summary { font-size: 12px; gap: 12px; } .integration-empty { padding: 18px; gap: 12px; } .integration-empty p { font-size: 12px; } .integration-catalog-filters { flex-wrap: wrap; } .integration-catalog-filters .search-field { min-width: 0; } .catalog-tabs { width: 100%; } .catalog-tabs button { flex: 1; min-height: 40px; } .integration-wizard { width: calc(100vw - 20px); max-height: 94dvh; } .wizard-header { padding: 22px 20px 0; } .wizard-header .dialog-title { font-size: 20px; } .wizard-body { padding: 20px; } .wizard-steps { gap: 8px; } .wizard-steps li { font-size: 11px; gap: 5px; } .wizard-steps li > span { width: 21px; height: 21px; } .wizard-footer { padding: 14px 20px max(14px,env(safe-area-inset-bottom)); gap: 8px; align-items: flex-start; } .wizard-footer > div { flex: 1; } .wizard-footer .button { min-height: 42px; font-size: 11px; } .wizard-provider-grid { grid-template-columns: 1fr; } .form-field input,.form-field select { min-height: 44px; } .preferences-grid { grid-template-columns: 1fr; } .wizard-review { grid-template-columns: 1fr; } .wizard-result { padding: 14px; } }
 @media(prefers-reduced-motion:reduce) { .wizard-provider { transition: none; } }
+
+.jvzoo { background: #fff3e8; color: #b86622; }
+
+.sidebar-profile { padding: 10px 0 14px; }
+.sidebar-profile .profile-trigger .profile-identity strong { font-size: 13px; }
+.sidebar-profile .profile-trigger .profile-identity small { font-size: 11px; }

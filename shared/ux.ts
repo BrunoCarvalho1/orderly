@@ -13,7 +13,7 @@ export function normalizeFilters(input: Record<string, unknown> | OrderFilters =
   const pageSize = Number(input.pageSize)
   return {
     range: choice(input.range, Object.keys(periodLabels), '7d'),
-    platform: choice(input.platform, ['Cartpanda', 'BuyGoods', 'ClickBank', 'Digistore24'], 'all'),
+    platform: choice(input.platform, ['Cartpanda', 'BuyGoods', 'ClickBank', 'Digistore24', 'JVZoo'], 'all'),
     supplier: choice(input.supplier, ['ShipOffers', 'RedRock'], 'all'),
     status: choice(input.status, [...Object.keys(statusMeta), 'issues', 'received'], 'all'),
     payment: choice(input.payment, ['paid', 'pending', 'refunded'], 'all'),

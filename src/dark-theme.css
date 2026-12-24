@@ -1,0 +1,81 @@
+/* Theme controls are shared by both profile menus. */
+.theme-menu-label { display:block; padding:5px 11px 7px; font-size:11px; color:var(--muted-foreground); }
+.theme-options { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:0 5px 7px; }
+.theme-option { display:flex; align-items:center; gap:7px; padding:9px; min-height:38px; border:1px solid var(--border); border-radius:8px; font-size:12px; cursor:pointer; outline:none; }
+.theme-option > span { flex:1; }
+.theme-option[data-state=checked] { background:var(--accent); border-color:var(--ring); color:var(--accent-foreground); }
+.theme-option[data-highlighted] { outline:2px solid var(--ring); outline-offset:1px; }
+:root { color-scheme:light; }
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --background:#101a18; --foreground:#e2ece5;
+  --card:#182521; --card-foreground:#e2ece5;
+  --popover:#1d2c26; --popover-foreground:#e2ece5;
+  --primary:#c8f299; --primary-foreground:#163023;
+  --secondary:#283a30; --secondary-foreground:#c7dbcc;
+  --muted:#22342c; --muted-foreground:#a7b8ab;
+  --accent:#2c4233; --accent-foreground:#d0edb7;
+  --destructive:#f3a59c; --border:#34473b; --input:#405649; --ring:#a5ce81;
+  --line:var(--border); --ink:var(--foreground); --sidebar:#101f1b;
+  background:var(--background); color:var(--foreground);
+}
+:root[data-theme=dark] body { background:var(--background); color:var(--foreground); }
+:root[data-theme=dark] :is(.topbar,.panel,.metric-card,.connection-card,.integration-account,.integration-summary,.account-panel,.dialog-content,.order-drawer,.integration-wizard,.chat-data-sheet,.chat-context-dialog) { background:var(--card); color:var(--foreground); border-color:var(--border); }
+:root[data-theme=dark] :is(h1,h2,h3,.metric-value,.order-link,.product-cell,.pagination-bar strong,.connection-facts dd,.detail-grid dd,.unit-equivalence strong,.dialog-title,.drawer-title,.account-title,.account-person strong,.account-workspace-name,.chat-welcome h3,.chat-heading h2,.chat-data-metrics dd,.wizard-provider strong,.wizard-review dd,.help-details strong,.collection-notice strong,.assessment-box > strong,.timeline .completed strong) { color:var(--foreground); }
+:root[data-theme=dark] :is(.page-subtitle,.eyebrow,.breadcrumb,.metric-top,.metric-bottom,.panel-heading p,.section-heading > span,.channel-info small,.channel-info small > span,.channel-info > div:first-child > span,.channel-footer,.cell-secondary,.page-footer,.last-update,.pagination-bar,.table-help,.empty-state p,.connection-card > p,.connection-facts dt,.provider-description,.connection-checklist p,.wizard-instructions p,.form-field small,.wizard-review dt,.wizard-result p,.dialog-description,.help-details,.drawer-header [id="order-description"],.drawer-footer > span,.timeline small,.note time,.note-actions small,.account-description,.account-person p,.account-details dt,.account-details dd.account-muted,.account-info p,.account-setting-card > p,.account-footnote,.account-panel-footer > span,.account-logout-state p,.profile-menu-label small,.chat-heading p,.chat-welcome > p:last-of-type,.chat-composer-hint,.chat-session-note,.chat-character-count,.chat-conversations small,.chat-context-form > small,.chat-data-sheet > small,.chat-data-sheet li,.chat-data-insights p,.chat-setup-text) { color:var(--muted-foreground); }
+:root[data-theme=dark] :is(.search-field,select,textarea,input,.period-select,.secret-input,.wizard-provider,.chat-starters button,.chat-composer,.chat-composer-area,.chat-latest) { background:var(--card); color:var(--foreground); border-color:var(--input); }
+:root[data-theme=dark] :is(input,textarea)::placeholder { color:#92a596; }
+:root[data-theme=dark] :is(.period-select select,.search-field input,.secret-input input,.chat-composer textarea) { background:transparent; color:var(--foreground); }
+:root[data-theme=dark] :is(.data-table td,.data-table th,.channel-row,.chart-footnote,.chat-header,.chat-context-bar,.chat-conversations,.connection-card-footer,.wizard-header,.wizard-steps,.wizard-footer,.account-details > div,.account-panel-footer,.account-setting-card,.drawer-header,.drawer-section,.drawer-footer,.detail-grid > div,.timeline li,.note,.chat-data-metrics > div,.chat-starters button,.connection-preferences,.connection-checklist,.wizard-result,.assessment-box,.secret-input,.form-field > input) { border-color:var(--border); }
+:root[data-theme=dark] .data-table td { color:#c3d3c6; }
+:root[data-theme=dark] :is(.data-table thead,.data-table th,.row-reviewed,.wizard-footer,.drawer-footer,.chat-context-bar,.chat-data-metrics > div,.account-panel-footer,.subtle-tag,kbd,.order-tabs button > span,.account-person,.connection-preferences,.profile-menu-item small) { background:#1e3027; color:#b3c5b6; border-color:var(--border); }
+:root[data-theme=dark] :is(.data-table tbody tr:hover,.wizard-provider:hover,.chat-starters button:hover,.account-close:hover,.profile-trigger.compact:hover,.profile-trigger.compact[data-state=open]) { background:#293e30; border-color:#617e54; }
+:root[data-theme=dark] :is(.metric-attention,.collection-notice,.integration-empty,.integration-intro,.wizard-instructions,.account-info,.assessment-box,.note,.wizard-result,.chat-message-user) { background:#20362a; color:#bad4b2; border-color:#395740; }
+:root[data-theme=dark] :is(.collection-notice small,.integration-intro p,.integration-intro strong,.notice-action,.account-info strong,.account-text-button,.text-button,.note strong,.note p,.reviewed-label,.chat-message-assistant,.chat-starters button > span,.chat-data-insights h3,.chat-data-period,.chat-scope-label,.analysis-active-scope,.chat-connection-note > button,.chat-context-bar .app-button,.chat-header-actions .app-button) { color:#b7d2a6; }
+:root[data-theme=dark] :is(.demo-strip,.inline-notice,.connection-warning,.wizard-result.result-pending,.assessment-warning,.chat-header-actions > [data-slot=badge]) { background:#393322; color:#e4cd95; border-color:#5a4d30; }
+:root[data-theme=dark] .demo-strip button { color:#e1cd9e; }
+:root[data-theme=dark] :is(.assessment-danger,.wizard-result.result-error,.chat-message-error) { background:#3d2a25; color:#f1b8a4; border-color:#684337; }
+:root[data-theme=dark] :is(.form-error,.chat-load-error) { color:#f0ad99; }
+:root[data-theme=dark] :is(.metric-icon,.notice-icon,.chat-avatar,.chat-small-avatar,.account-section-icon,.chat-welcome-symbol,.account-preview) { background:#2d4431; color:#c8e6a9; border-color:#466039; }
+:root[data-theme=dark] :is(.priority-icon,.metric-icon-amber,.account-logout-state > span) { background:#433a25; color:#e7cb89; border-color:#665430; }
+:root[data-theme=dark] .metric-warning { background:#4a3e25; color:#ebd49e; }
+:root[data-theme=dark] .badge-success { background:#273e29; color:#c2dfa7; border-color:#455d35; }
+:root[data-theme=dark] .badge-danger { background:#442e2a; color:#f4b6a5; border-color:#644139; }
+:root[data-theme=dark] .badge-warning { background:#413723; color:#ead093; border-color:#5e5032; }
+:root[data-theme=dark] .badge-info { background:#273b43; color:#b1d8ed; border-color:#3d5964; }
+:root[data-theme=dark] .badge-neutral { background:#2b3b31; color:#b9cbbb; border-color:#415647; }
+:root[data-theme=dark] :is(.cartpanda,.shipoffers) { background:#2d422e; color:#c6e5a8; }
+:root[data-theme=dark] :is(.buygoods,.digistore24) { background:#293b50; color:#abc9f8; }
+:root[data-theme=dark] :is(.clickbank,.redrock,.jvzoo) { background:#49372c; color:#efbd98; }
+:root[data-theme=dark] .chart-label { fill:#a3b6a7; }
+:root[data-theme=dark] .chart-grid { stroke:#34483b; }
+:root[data-theme=dark] .chart-line-sales { stroke:#c8f299; }
+:root[data-theme=dark] .chart-line-received { stroke:#89b99e; }
+:root[data-theme=dark] .progress-track { background:#34473a; }
+:root[data-theme=dark] .metric-card:hover { border-color:#789b62; }
+:root[data-theme=dark] :is(.catalog-tabs,.account-person) { background:#203127; }
+:root[data-theme=dark] :is(.catalog-tabs button.active,.order-tabs button.active,.order-tabs button.active > span) { color:#d0e9b5; background:#2a4030; border-color:#789b62; }
+:root[data-theme=dark] .order-tabs button { color:#a4b9a9; }
+:root[data-theme=dark] :is(.button-outline,.button-ghost,.app-button[data-variant=outline],.app-button[data-variant=ghost],.dialog-close,.account-close) { background:transparent; color:var(--foreground); border-color:var(--border); }
+:root[data-theme=dark] :is(.button-outline:hover,.button-ghost:hover,.app-button[data-variant=outline]:hover,.app-button[data-variant=ghost]:hover) { background:var(--accent); }
+:root[data-theme=dark] :is(.button-primary,.app-button[data-variant=default]) { background:var(--primary); border-color:var(--primary); color:var(--primary-foreground); }
+:root[data-theme=dark] :is(.button-primary:hover,.app-button[data-variant=default]:hover) { background:#b4de88; }
+:root[data-theme=dark] .profile-popover { background:var(--popover); color:var(--popover-foreground); border-color:var(--border); box-shadow:0 15px 40px #0005; }
+:root[data-theme=dark] .profile-menu-item[data-highlighted] { background:var(--accent); color:var(--accent-foreground); }
+:root[data-theme=dark] .profile-menu-logout { color:#e8aa9e; }
+:root[data-theme=dark] .profile-menu-logout[data-highlighted] { background:#442e2a; color:#f4b6a5; }
+:root[data-theme=dark] :is(.dialog-overlay,[data-slot=dialog-overlay],[data-slot=sheet-overlay]) { background:#0009; }
+:root[data-theme=dark] .skeleton { background:linear-gradient(100deg,#22352b,#2f4537,#22352b); background-size:200% 100%; }
+:root[data-theme=dark] :focus-visible { outline-color:var(--ring); }
+
+:root[data-theme=dark] :is(.integration-toolbar p,.integration-empty p,.field-help,.catalog-tabs button,.catalog-tabs button:hover:not(.active),.chart-legend,.chart-footnote,.chart-data,.environment-label,.breadcrumb-home,.sku-explanation,.drawer-status-line,.detail-grid dt,.wizard-steps li,.form-field,.chat-message-meta > span:not(.chat-small-avatar),.chat-message-assistant > small,.chat-composer-bottom > span:first-child,.chat-connection-note,.chat-context-form [data-slot=label]) { color:var(--muted-foreground); }
+:root[data-theme=dark] :is(.integration-summary strong,.integration-empty h3,.wizard-provider small,.wizard-steps li.active,.wizard-instructions a) { color:var(--foreground); }
+:root[data-theme=dark] .profile-menu-separator { background:var(--border); }
+:root[data-theme=dark] .legend-sales { background:#c8f299; }
+:root[data-theme=dark] .legend-received { background:#89b99e; }
+:root[data-theme=dark] :is(.filter-chip,.count-pill,.integration-empty-icon,.wizard-steps li > span,.wizard-steps li.active > span,.wizard-steps li.complete > span,.connection-checklist p > span) { background:#2c4233; color:#c1dcb0; border-color:#4b6842; }
+:root[data-theme=dark] .catalog-tabs button:hover:not(.active) { background:#2d4232; }
+:root[data-theme=dark] :is(.source-comparison dd,.shipment-card strong) { color:var(--foreground); }
+:root[data-theme=dark] :is(.source-comparison dt,.shipment-card p,.shipment-card small,.timeline strong,.metric-value-suffix,.sku-explanation p) { color:var(--muted-foreground); }
+:root[data-theme=dark] :is(.drawer-empty,.sku-explanation,.shipment-icon) { background:#203127; color:#b8ceaf; border-color:var(--border); }
+:root[data-theme=dark] :is(.source-comparison h3,.drawer-section,.shipment-card,.assessment-box > div,.chat-message-user) { border-color:var(--border); }

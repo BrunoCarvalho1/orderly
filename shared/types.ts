@@ -1,4 +1,4 @@
-export type Platform = 'Cartpanda' | 'BuyGoods' | 'ClickBank' | 'Digistore24'
+export type Platform = 'Cartpanda' | 'BuyGoods' | 'ClickBank' | 'Digistore24' | 'JVZoo'
 export type Supplier = 'ShipOffers' | 'RedRock'
 export type OrderStatus = 'shipped' | 'tracking' | 'processing' | 'pending' | 'missing' | 'late' | 'partial' | 'mismatch' | 'unverified' | 'unmapped' | 'excluded'
 export type Severity = 'success' | 'info' | 'warning' | 'danger' | 'neutral'

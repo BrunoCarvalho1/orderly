@@ -18,6 +18,7 @@ const assets = new Map([
   ['/preview.js', ['preview/preview.js', 'text/javascript; charset=utf-8']],
   ['/preview.css', ['src/styles.css', 'text/css; charset=utf-8']],
   ['/favicon.svg', ['public/favicon.svg', 'image/svg+xml']],
+  ['/theme-init.js', ['public/theme-init.js', 'text/javascript; charset=utf-8']],
   ['/shared/ux.js', ['shared/ux.ts', 'text/javascript; charset=utf-8']],
   ['/shared/types.js', ['shared/types.ts', 'text/javascript; charset=utf-8']],
   ['/shared/drafts.js', ['src/lib/drafts.ts', 'text/javascript; charset=utf-8']],

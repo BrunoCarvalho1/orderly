@@ -2,7 +2,7 @@ import { issueStatuses, statusMeta, type OrderRow } from '../shared/types.js'
 import type { AnalysisScope, AnalysisSnapshot, AnalysisPeriod, AnalysisGroup, AnalysisInsight } from '../shared/analysis.js'
 import { ServiceError } from './errors.js'
 
-const channels = ['all', 'Cartpanda', 'BuyGoods', 'ClickBank', 'Digistore24']
+const channels = ['all', 'Cartpanda', 'BuyGoods', 'ClickBank', 'Digistore24', 'JVZoo']
 const suppliers = ['all', 'ShipOffers', 'RedRock']
 const dayMs = 86_400_000
 const dayKey = (date: Date) => date.toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })

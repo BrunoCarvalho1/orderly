@@ -4,6 +4,8 @@ import { useMutation, useQueryClient } from '@tanstack/vue-query'
 import { DialogRoot, DialogPortal, DialogOverlay, DialogContent, DialogTitle, DialogDescription, DialogClose } from 'reka-ui'
 import { ChevronDown, ChevronRight, RefreshCw, ArrowUpRight, HelpCircle, X, Menu, FlaskConical, Check, CircleAlert } from 'lucide-vue-next'
 import Button from './components/ui/Button.vue'
+import AccountPanel from './components/AccountPanel.vue'
+import ProfileMenu from './components/ProfileMenu.vue'
 import SidebarContent from './components/SidebarContent.vue'
 import PageLoading from './components/PageLoading.vue'
 import PageLoadError from './components/PageLoadError.vue'
@@ -24,6 +26,26 @@ const filters = reactive(normalizeFilters())
 const selectedId = ref<string | null>(null)
 const mobileNav = ref(false)
 const help = ref(false)
+const accountOpen = ref(false)
+let accountNavigation = false
+const accountSection = ref<'account' | 'settings' | 'logout'>('account')
+async function openAccount(section: 'account' | 'settings' | 'logout') {
+  accountNavigation = false
+  mobileNav.value = false
+  accountSection.value = section
+  await nextTick()
+  accountOpen.value = true
+}
+function accountConnections() { accountNavigation = true; accountOpen.value = false; navigate('connections') }
+function focusAccountTrigger(event: Event) {
+  event.preventDefault()
+  nextTick(() => {
+    if (accountNavigation) { accountNavigation = false; heading.value?.focus({ preventScroll: true }); return }
+    const sidebarTrigger = document.querySelector<HTMLButtonElement>('.sidebar-desktop .profile-trigger')
+    const trigger = sidebarTrigger?.offsetParent ? sidebarTrigger : document.querySelector<HTMLButtonElement>('.topbar .profile-trigger')
+    trigger?.focus({ preventScroll: true })
+  })
+}
 const heading = ref<HTMLHeadingElement | null>(null)
 const toast = ref<{ message: string; kind: 'success' | 'error' } | null>(null)
 let toastTimer: ReturnType<typeof setTimeout> | undefined
@@ -44,7 +66,7 @@ watch([view, () => ({ ...filters }), selectedId], replaceUrl, { deep: true })
 watch(view, async () => { document.title = `${activeTitle.value} · Orderly`; await nextTick(); heading.value?.focus({ preventScroll: true }) })
 function shortcuts(event: KeyboardEvent) {
   const element = document.activeElement as HTMLElement | null
-  if (event.key === '/' && !selectedId.value && !help.value && !mobileNav.value && !event.ctrlKey && !event.metaKey && !element?.isContentEditable && !['INPUT', 'TEXTAREA', 'SELECT'].includes(element?.tagName ?? '')) {
+  if (event.key === '/' && !selectedId.value && !help.value && !accountOpen.value && !mobileNav.value && !event.ctrlKey && !event.metaKey && !element?.isContentEditable && !['INPUT', 'TEXTAREA', 'SELECT'].includes(element?.tagName ?? '')) {
     const search = document.querySelector<HTMLInputElement>('input[type="search"]')
     if (search) { event.preventDefault(); search.focus() }
   }
@@ -77,11 +99,11 @@ const refresh = useMutation({ mutationFn: () => api<{ message: string }>('/recon
 <template>
   <a class="skip-link" href="#page-title">Ir para o conteúdo</a>
   <div class="app-layout" :class="{ 'chat-page': view === 'analysis' }">
-    <aside class="sidebar sidebar-desktop" aria-label="Navegação principal"><SidebarContent :view="view" :filters="filters" @navigate="navigate" @help="help = true" /></aside>
-    <DialogRoot v-model:open="mobileNav"><DialogPortal><DialogOverlay class="dialog-overlay mobile-nav-overlay" /><DialogContent id="mobile-navigation" class="sidebar sidebar-mobile" @close-auto-focus="focusMenuTrigger"><DialogTitle class="sr-only">Menu de navegação</DialogTitle><DialogDescription class="sr-only">Escolha uma página do workspace.</DialogDescription><DialogClose class="mobile-nav-close" aria-label="Fechar menu"><X :size="20" /></DialogClose><SidebarContent :view="view" :filters="filters" @navigate="navigate" @help="mobileNav = false; help = true" /></DialogContent></DialogPortal></DialogRoot>
+    <aside class="sidebar sidebar-desktop" aria-label="Navegação principal"><SidebarContent :view="view" :filters="filters" @navigate="navigate" @help="help = true" @account="openAccount" /></aside>
+    <DialogRoot v-model:open="mobileNav"><DialogPortal><DialogOverlay class="dialog-overlay mobile-nav-overlay" /><DialogContent id="mobile-navigation" class="sidebar sidebar-mobile" @close-auto-focus="focusMenuTrigger"><DialogTitle class="sr-only">Menu de navegação</DialogTitle><DialogDescription class="sr-only">Escolha uma página do workspace.</DialogDescription><DialogClose class="mobile-nav-close" aria-label="Fechar menu"><X :size="20" /></DialogClose><SidebarContent :view="view" :filters="filters" @navigate="navigate" @help="mobileNav = false; help = true" @account="openAccount" /></DialogContent></DialogPortal></DialogRoot>
 
     <div class="workspace-main">
-      <header class="topbar"><div class="breadcrumb"><Button id="mobile-menu-trigger" :aria-expanded="mobileNav" aria-controls="mobile-navigation" class="mobile-menu" variant="ghost" size="icon" aria-label="Abrir menu" @click="mobileNav = true"><Menu :size="20" /></Button><span class="breadcrumb-home">Workspace</span><ChevronRight :size="13" /><span>{{ activeTitle }}</span></div><div class="topbar-actions"><span class="environment-label"><span />{{ view === 'connections' ? 'Configuração de integrações' : 'Demonstração local' }}</span><Button variant="ghost" size="icon" aria-label="Ajuda e informações" @click="help = true"><HelpCircle :size="18" /></Button><span class="topbar-avatar" :aria-label="view === 'connections' ? 'Workspace local' : 'Perfil de demonstração'">BC</span></div></header>
+      <header class="topbar"><div class="breadcrumb"><Button id="mobile-menu-trigger" :aria-expanded="mobileNav" aria-controls="mobile-navigation" class="mobile-menu" variant="ghost" size="icon" aria-label="Abrir menu" @click="mobileNav = true"><Menu :size="20" /></Button><span class="breadcrumb-home">Workspace</span><ChevronRight :size="13" /><span>{{ activeTitle }}</span></div><div class="topbar-actions"><span class="environment-label"><span />{{ view === 'connections' ? 'Configuração de integrações' : 'Demonstração local' }}</span><Button variant="ghost" size="icon" aria-label="Ajuda e informações" @click="help = true"><HelpCircle :size="18" /></Button><ProfileMenu compact @action="openAccount" /></div></header>
       <div v-if="view !== 'connections'" class="demo-strip"><FlaskConical :size="14" /><span><strong>Modo demonstração.</strong> Dados fictícios para explorar a operação. Nenhuma conta real conectada.</span><button @click="help = true">Entender a prévia<ArrowUpRight :size="12" /></button></div>
       <main id="main-content" class="page-container">
         <div class="page-heading"><div><p class="eyebrow">{{ view === 'overview' ? 'VISIBILIDADE DE PONTA A PONTA' : 'OPERAÇÃO DE PEDIDOS' }}</p><h1 id="page-title" ref="heading" tabindex="-1">{{ view === 'overview' ? 'Sua operação, em perspectiva.' : view === 'orders' ? 'Cada pedido, no lugar certo.' : view === 'connections' ? 'Os canais da sua operação.' : view === 'analysis' ? 'Pergunte à IA sobre os pedidos.' : 'Do produto ao SKU correto.' }}</h1><p class="page-subtitle">{{ view === 'overview' ? 'Vendas, recebimentos e envios. Entenda o que precisa da sua atenção.' : view === 'orders' ? 'Compare as duas pontas da venda e acompanhe as exceções.' : view === 'connections' ? 'Cadastre suas contas, valide os acessos e acompanhe as etapas de ativação.' : view === 'analysis' ? 'Um chat para tirar dúvidas, analisar períodos e entender a sua operação.' : 'Equivalências que tornam a conciliação confiável, unidade por unidade.' }}</p></div><div class="heading-actions"><label v-if="view !== 'connections' && view !== 'analysis'" class="period-select" title="Filtra pela data de criação do pedido"><span class="sr-only">Período de pedidos</span><select :value="filters.range" @change="updateFilters({ range: ($event.target as HTMLSelectElement).value })"><option value="24h">Últimas 24 horas</option><option value="48h">Últimas 48 horas</option><option value="7d">Últimos 7 dias</option></select><ChevronDown :size="14" /></label><Button v-if="view === 'overview' || view === 'orders'" variant="primary" :loading="refresh.isPending.value" title="Reexecutar a comparação local; não consulta plataformas externas" @click="refresh.mutate()"><RefreshCw v-if="!refresh.isPending.value" :size="15" />{{ refresh.isPending.value ? 'Reavaliando…' : 'Reavaliar pedidos' }}</Button></div></div>
@@ -96,6 +118,7 @@ const refresh = useMutation({ mutationFn: () => api<{ message: string }>('/recon
         <footer class="page-footer"><span>Orderly · Clareza em cada etapa.</span><span v-if="view === 'connections'">Configurações salvas neste workspace</span><span v-else>Horários em Brasília · Prazos da demonstração em horas corridas</span></footer>
       </main>
     </div>
+    <AccountPanel v-model:open="accountOpen" :section="accountSection" @connections="accountConnections" @close-focus="focusAccountTrigger" />
     <OrderDrawer v-if="selectedId" :key="selectedId" :order-id="selectedId" @close="closeOrder" @notify="notify" />
     <Transition name="toast"><div v-if="toast" @mouseenter="pauseToast" @mouseleave="resumeToast" @focusin="pauseToast" @focusout="resumeToast" :class="['toast-message', { 'toast-error': toast.kind === 'error' }]" :role="toast.kind === 'error' ? 'alert' : 'status'"><component :is="toast.kind === 'error' ? CircleAlert : Check" :size="17" /><span>{{ toast.message }}</span><button aria-label="Fechar aviso" @click="toast = null"><X :size="17" /></button></div></Transition>
     <DialogRoot v-model:open="help"><DialogPortal><DialogOverlay class="dialog-overlay" /><DialogContent class="dialog-content"><DialogTitle class="dialog-title">{{ view === 'connections' ? 'Como conectar suas contas' : 'Uma visão da operação que estamos construindo.' }}</DialogTitle><DialogDescription class="dialog-description">{{ view === 'connections' ? 'Cadastre a conta, valide o acesso disponível e acompanhe as etapas de ativação.' : 'Esta versão permite avaliar o design e os fluxos antes de conectar as contas reais.' }}</DialogDescription><div v-if="view === 'connections'" class="help-details"><p><strong>Cadastro de contas</strong><br />Adicione uma ou várias contas da mesma plataforma. Os dados são salvos neste workspace e as chaves são protegidas no servidor.</p><p><strong>Validação de acesso</strong><br />ClickBank e Digistore24 têm teste de leitura. Outros canais mantêm a configuração pendente até a habilitação do conector ou do recebimento de relatórios.</p><p><strong>Ativação da coleta</strong><br />Validar uma chave não inicia importação automática. A primeira coleta ainda precisa ser habilitada e confirmada.</p></div><div v-else class="help-details"><p><strong>Já funciona nesta prévia</strong><br />Filtros, comparação por regra, detalhes, equivalências, anotações e revisão de pedidos. Anotações confirmadas ficam no workspace local; rascunhos ficam nesta sessão do navegador.</p><p><strong>Dados de demonstração</strong><br />Pedidos, produtos, rastreios e a falha de coleta da RedRock são fictícios. “Reavaliar” executa a comparação local e não consulta plataformas externas.</p><p><strong>Próxima etapa</strong><br />Validar acessos e relatórios de cada conta, implementar os conectores automáticos e adicionar autenticação, banco de produção e agendamento monitorado.</p></div><DialogClose as-child><Button variant="primary">Entendi</Button></DialogClose><DialogClose class="dialog-close" aria-label="Fechar informações"><X :size="19" /></DialogClose></DialogContent></DialogPortal></DialogRoot>

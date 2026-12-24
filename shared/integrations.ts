@@ -1,4 +1,4 @@
-export type ProviderId = 'cartpanda' | 'buygoods' | 'clickbank' | 'digistore24' | 'shipoffers' | 'redrock'
+export type ProviderId = 'cartpanda' | 'buygoods' | 'clickbank' | 'digistore24' | 'jvzoo' | 'shipoffers' | 'redrock'
 export type IntegrationState = 'pending_validation' | 'access_verified' | 'requires_attention' | 'paused'
 export interface IntegrationField { key: string; label: string; type: 'text' | 'password' | 'email' | 'url'; required: boolean; placeholder: string; help: string }
 export interface IntegrationProvider {
@@ -32,6 +32,9 @@ export const integrationProviders: IntegrationProvider[] = [
     fields: [{ key: 'nickname', label: 'Nickname da conta vendedora', type: 'text', required: true, placeholder: 'suanick', help: 'É o identificador da conta que vende os produtos.' }, apiKey] },
   { id: 'digistore24', name: 'Digistore24', kind: 'sales', method: 'API', description: 'Autorize o acesso de leitura à sua conta Digistore24.', docsUrl: 'https://help.digistore24.com/hc/en-us/articles/23658595845009-Create-API-key', testAvailable: true,
     setupHelp: 'Na visão de vendedor, abra configurações de acesso à conta e gere uma chave readonly. O teste consulta os dados básicos da conta, sem modificar pedidos.', fields: [apiKey] },
+  { id: 'jvzoo', name: 'JVZoo', kind: 'sales', method: 'API', description: 'Prepare o acesso às transações da sua conta JVZoo.', docsUrl: 'https://www.jvzoo.com/docs/', testAvailable: false,
+    setupHelp: 'Gere uma chave de API nas configurações de aplicações da JVZoo e informe a referência da conta vendedora. O teste de acesso e a coleta deste conector ainda precisam ser implementados; salvar mantém a conta pendente.',
+    fields: [{ key: 'accountReference', label: 'Identificador da conta JVZoo', type: 'text', required: true, placeholder: 'ID da conta vendedora', help: 'Use a referência da conta no painel JVZoo para distinguir suas operações.' }, apiKey] },
   { id: 'shipoffers', name: 'ShipOffers', kind: 'supplier', method: 'Configuração assistida', description: 'Cadastre a conta que recebe e despacha seus pedidos.', docsUrl: 'https://www.shipoffers.com/hub', testAvailable: false,
     setupHelp: 'Confirme com o representante ShipOffers o tipo de acesso concedido à sua conta. Os dados de autenticação serão solicitados quando o conector correspondente estiver habilitado.',
     fields: [{ key: 'accountReference', label: 'Código da conta ou loja', type: 'text', required: true, placeholder: 'Referência fornecida pela ShipOffers', help: 'Identificador utilizado no relacionamento com o fornecedor.' }, { key: 'portalUrl', label: 'Endereço do painel (opcional)', type: 'url', required: false, placeholder: 'https://…', help: 'Somente para identificar seu painel; nenhum acesso é feito a este endereço.' }] },
